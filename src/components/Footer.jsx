@@ -1,4 +1,3 @@
-import { Heart } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, XIcon } from './BrandIcons.jsx'
 import { PROFILE, SOCIALS } from '../data/portfolio.js'
 
@@ -43,10 +42,6 @@ export default function Footer() {
           >
             <XIcon className="h-5 w-5" />
           </a>
-          <span className="hidden items-center gap-1 text-xs text-slate-400 sm:flex dark:text-slate-500">
-            Built with <Heart className="h-3.5 w-3.5 fill-red-500 text-red-500" /> using React,
-            Tailwind &amp; Laravel
-          </span>
         </div>
       </div>
     </footer>
