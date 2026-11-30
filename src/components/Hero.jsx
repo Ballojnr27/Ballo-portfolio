@@ -1,14 +1,56 @@
+import { useEffect, useState } from 'react'
 import { ArrowDown, Download } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, XIcon } from './BrandIcons.jsx'
 import Reveal from './Reveal.jsx'
 import { CV, PROFILE, SOCIALS } from '../data/portfolio.js'
 
+const ROLES = [
+  'Backend Software Engineer',
+  'PHP & Laravel Developer',
+  'RESTful API Architect',
+  'MySQL Database Optimizer',
+  'Computer Science & Coding Educator',
+]
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [displayText, setDisplayText] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const currentRole = ROLES[roleIndex]
+    let pauseTimer
+
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          const nextText = currentRole.slice(0, displayText.length + 1)
+          setDisplayText(nextText)
+
+          if (nextText.length === currentRole.length) {
+            pauseTimer = setTimeout(() => setIsDeleting(true), 1800)
+          }
+        } else {
+          const nextText = currentRole.slice(0, displayText.length - 1)
+          setDisplayText(nextText)
+
+          if (nextText.length === 0) {
+            setIsDeleting(false)
+            setRoleIndex((prev) => (prev + 1) % ROLES.length)
+          }
+        }
+      },
+      isDeleting ? 45 : 90
+    )
+
+    return () => {
+      clearTimeout(timeout)
+      clearTimeout(pauseTimer)
+    }
+  }, [displayText, isDeleting, roleIndex])
+
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen items-center overflow-hidden pt-16 pb-20"
-    >
+    <section id="top" className="relative flex min-h-dvh items-center overflow-hidden pt-16 pb-20">
       {/* Subtle electric-blue glow backdrop */}
       <div
         aria-hidden="true"
@@ -42,10 +84,12 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={260}>
-              <h2 className="mt-4 text-2xl font-semibold text-slate-700 sm:text-3xl dark:text-slate-300">
-                Backend Software Engineer{' '}
-                <span className="text-blue-600 dark:text-blue-400">&amp;</span> Computer Science
-                Educator
+              <h2 className="mt-4 min-h-[2.25rem] sm:min-h-[2.5rem] text-2xl font-bold text-blue-600 sm:text-3xl dark:text-blue-400">
+                {displayText}
+                <span
+                  aria-hidden="true"
+                  className="ml-1 inline-block h-[0.9em] w-[3px] align-middle bg-blue-600 dark:bg-blue-400 animate-pulse"
+                />
               </h2>
             </Reveal>
 
@@ -61,7 +105,7 @@ export default function Hero() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-600/30 dark:bg-blue-500 dark:shadow-blue-500/25 dark:hover:bg-blue-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all motion-safe:hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-600/30 dark:bg-blue-500 dark:shadow-blue-500/25 dark:hover:bg-blue-400"
                 >
                   View Projects
                   <ArrowDown className="h-4 w-4" />
@@ -69,7 +113,7 @@ export default function Hero() {
                 <a
                   href={CV.src}
                   download={CV.downloadAs}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all motion-safe:hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-500 dark:hover:text-blue-400"
                 >
                   <Download className="h-4 w-4" />
                   Download CV
@@ -79,7 +123,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all motion-safe:hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
                 >
                   <GithubIcon className="h-5 w-5" />
                 </a>
@@ -88,7 +132,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all motion-safe:hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
                 >
                   <LinkedinIcon className="h-5 w-5" />
                 </a>
@@ -97,7 +141,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="X (Twitter) profile"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-600 transition-all motion-safe:hover:-translate-y-0.5 hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500 dark:hover:text-blue-400"
                 >
                   <XIcon className="h-5 w-5" />
                 </a>
@@ -112,17 +156,13 @@ export default function Hero() {
                 <span className="h-3 w-3 rounded-full bg-red-400" />
                 <span className="h-3 w-3 rounded-full bg-amber-400" />
                 <span className="h-3 w-3 rounded-full bg-emerald-400" />
-                <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">
-                  backend-dev
-                </span>
+                <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">backend-dev</span>
               </div>
               <div className="space-y-2 px-5 py-5">
                 <p className="text-slate-500 dark:text-slate-400">
                   <span className="text-blue-600 dark:text-blue-400">$</span> whoami
                 </p>
-                <p className="text-slate-800 dark:text-slate-100">
-                  {PROFILE.role.split(' & ')[0]}
-                </p>
+                <p className="text-slate-800 dark:text-slate-100">{PROFILE.rolePrimary}</p>
                 <p className="text-slate-500 dark:text-slate-400">
                   <span className="text-blue-600 dark:text-blue-400">$</span> stack --list
                 </p>

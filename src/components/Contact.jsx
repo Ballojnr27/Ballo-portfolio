@@ -8,10 +8,16 @@ const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
 
 const INITIAL_FORM = { name: '', email: '', message: '' }
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const CONTACT_CARDS = [
   { icon: Mail, label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-  { icon: Phone, label: 'Phone', value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, '')}` },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: PROFILE.phone,
+    href: `tel:${PROFILE.phone.replace(/\s/g, '')}`,
+  },
   { icon: MapPin, label: 'Location', value: PROFILE.location },
 ]
 
@@ -29,6 +35,8 @@ export default function Contact() {
   const handleSubmit = async (event) => {
     event.preventDefault()
 
+    if (status === 'sending') return
+
     if (!ACCESS_KEY) {
       setStatus('error')
       setFeedback(
@@ -37,21 +45,43 @@ export default function Contact() {
       return
     }
 
+    const name = form.name.trim()
+    const email = form.email.trim()
+    const message = form.message.trim()
+
+    if (!name || !email || !message) {
+      setStatus('error')
+      setFeedback('Please fill in your name, email, and message.')
+      return
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setStatus('error')
+      setFeedback('Please enter a valid email address.')
+      return
+    }
+
+    const isBot = event.currentTarget.elements.botcheck?.checked === true
+
     setStatus('sending')
     setFeedback('')
+
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), 10000)
 
     try {
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           access_key: ACCESS_KEY,
-          name: form.name,
-          email: form.email,
-          message: form.message,
+          name,
+          email,
+          message,
           from_name: 'Portfolio Contact Form',
-          subject: `New portfolio message from ${form.name}`,
-          botcheck: '',
+          subject: `New portfolio message from ${name}`,
+          botcheck: isBot ? 'on' : '',
         }),
       })
 
@@ -65,14 +95,20 @@ export default function Contact() {
         setStatus('error')
         setFeedback(data.message || 'Something went wrong. Please try again or email me directly.')
       }
-    } catch {
+    } catch (error) {
       setStatus('error')
-      setFeedback('Network error — please check your connection and try again.')
+      setFeedback(
+        error.name === 'AbortError'
+          ? 'The request timed out. Please try again or email me directly.'
+          : 'Network error — please check your connection and try again.',
+      )
+    } finally {
+      clearTimeout(timeoutId)
     }
   }
 
   return (
-    <section id="contact" className="scroll-mt-20">
+    <section id="contact">
       <div className="section">
         <SectionHeading
           eyebrow="05. Contact"
@@ -153,9 +189,21 @@ export default function Contact() {
 
           {/* Form */}
           <Reveal delay={120} className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="card h-full p-7" noValidate>
-              {/* Web3Forms honeypot — hidden from humans */}
-              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} />
+            <form
+              onSubmit={handleSubmit}
+              className="card h-full p-7"
+              noValidate
+              aria-busy={status === 'sending'}
+            >
+              {/* Web3Forms honeypot — hidden from humans, checked by bots */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>

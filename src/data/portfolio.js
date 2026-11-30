@@ -10,6 +10,7 @@ export const PROFILE = {
   shortName: 'Abdulgafar Bello',
   initials: 'ASB',
   role: 'Backend Software Engineer & Computer Science Educator',
+  rolePrimary: 'Backend Software Engineer',
   email: 'belloabdulgafarseun@gmail.com',
   phone: '+234812 306 9591',
   location: 'Oyo State, Nigeria',

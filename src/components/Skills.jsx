@@ -1,11 +1,4 @@
-import {
-  Braces,
-  Database,
-  Gauge,
-  Plug,
-  Server,
-  Wrench,
-} from 'lucide-react'
+import { Braces, Database, Gauge, Plug, Server, Wrench } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 import SectionHeading from './SectionHeading.jsx'
 
@@ -44,7 +37,7 @@ const SKILL_GROUPS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="scroll-mt-20 bg-slate-100/60 dark:bg-slate-900/40">
+    <section id="skills" className="bg-slate-100/60 dark:bg-slate-900/40">
       <div className="section">
         <SectionHeading
           eyebrow="04. Skills"

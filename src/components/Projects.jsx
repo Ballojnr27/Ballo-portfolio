@@ -29,7 +29,7 @@ const PROJECTS = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="scroll-mt-20">
+    <section id="projects">
       <div className="section">
         <SectionHeading
           eyebrow="03. Projects"

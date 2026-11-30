@@ -1,15 +1,59 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="author" content="Abdulgafar Seun Bello" />
+    <meta name="robots" content="index, follow" />
     <meta
       name="description"
-      content="Abdulgafar Seun Bello — Backend Software Engineer & Computer Science Educator. Building secure, scalable web applications and APIs with PHP and Laravel."
+      content="Abdulgafar Seun Bello — Backend Software Engineer &amp; Computer Science Educator. Building secure, scalable web applications and APIs with PHP and Laravel."
     />
-    <meta name="theme-color" content="#2563eb" />
-    <title>Abdulgafar Seun Bello | Backend Software Engineer & CS Educator</title>
+    <link rel="canonical" href="https://abdulgafarbello.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abdulgafar Seun Bello" />
+    <meta
+      property="og:title"
+      content="Abdulgafar Seun Bello | Backend Software Engineer &amp; CS Educator"
+    />
+    <meta
+      property="og:description"
+      content="Building secure, scalable web applications and APIs with PHP and Laravel — and teaching the next generation of developers."
+    />
+    <meta property="og:url" content="https://abdulgafarbello.vercel.app/" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:image" content="https://abdulgafarbello.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Abdulgafar Seun Bello — Backend Software Engineer &amp; Computer Science Educator"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Ballo_Jnr" />
+    <meta
+      name="twitter:title"
+      content="Abdulgafar Seun Bello | Backend Software Engineer &amp; CS Educator"
+    />
+    <meta
+      name="twitter:description"
+      content="Building secure, scalable web applications and APIs with PHP and Laravel — and teaching the next generation of developers."
+    />
+    <meta name="twitter:image" content="https://abdulgafarbello.vercel.app/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Abdulgafar Seun Bello — Backend Software Engineer &amp; Computer Science Educator"
+    />
+
+    <title>Abdulgafar Seun Bello | Backend Software Engineer &amp; CS Educator</title>
 
     <!-- Inter typeface -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,12 +65,41 @@
 
     <!-- Apply the persisted theme before first paint to avoid a flash of the wrong theme -->
     <script>
+      var themeColor = document.querySelector('meta[name="theme-color"]')
+      var isLight = false
+
       try {
-        if (localStorage.getItem('theme') !== 'light') {
-          document.documentElement.classList.add('dark')
-        }
+        isLight = localStorage.getItem('theme') === 'light'
       } catch (e) {
-        /* localStorage unavailable — stay in dark mode */
+        /* localStorage unavailable — default to dark */
+      }
+
+      document.documentElement.style.colorScheme = isLight ? 'light' : 'dark'
+      if (!isLight) document.documentElement.classList.add('dark')
+      if (themeColor) themeColor.setAttribute('content', isLight ? '#2563eb' : '#020617')
+    </script>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdulgafar Seun Bello",
+        "jobTitle": "Backend Software Engineer & Computer Science Educator",
+        "description": "Building secure, scalable web applications and APIs with PHP and Laravel.",
+        "url": "https://abdulgafarbello.vercel.app/",
+        "email": "belloabdulgafarseun@gmail.com",
+        "knowsAbout": ["PHP", "Laravel", "MySQL", "REST APIs", "Computer Science Education"],
+        "sameAs": [
+          "https://github.com/Ballojnr27",
+          "https://linkedin.com/in/abdulgafar-bello",
+          "https://x.com/Ballo_Jnr"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Oyo State",
+          "addressCountry": "NG"
+        }
       }
     </script>
   </head>

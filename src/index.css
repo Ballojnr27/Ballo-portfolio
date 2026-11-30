@@ -1,11 +1,11 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Class-based dark mode (toggled on <html> by the ThemeProvider) */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
 @layer base {
@@ -38,7 +38,7 @@
   }
 
   .card-hover {
-    @apply hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10
+    @apply motion-safe:hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/10
       dark:hover:border-blue-500/50 dark:hover:shadow-blue-500/10;
   }
 
@@ -71,6 +71,7 @@
 .reveal-visible {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,6 +82,16 @@
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .animate-ping-soft {
+    animation: none;
+  }
+
+  .card,
+  .card-hover {
     transition: none;
   }
 }

@@ -20,6 +20,13 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
+    root.style.colorScheme = theme
+
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    if (themeColor) {
+      themeColor.setAttribute('content', theme === 'dark' ? '#020617' : '#2563eb')
+    }
+
     try {
       localStorage.setItem('theme', theme)
     } catch {

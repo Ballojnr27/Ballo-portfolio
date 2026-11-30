@@ -18,10 +18,7 @@ const MENTORING_POINTS = [
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="scroll-mt-20 bg-slate-100/60 dark:bg-slate-900/40"
-    >
+    <section id="experience" className="bg-slate-100/60 dark:bg-slate-900/40">
       <div className="section">
         <SectionHeading
           eyebrow="02. Experience & Mentoring"
@@ -51,7 +48,10 @@ export default function Experience() {
               </header>
               <ul className="mt-6 space-y-3">
                 {ENGINEERING_POINTS.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <li
+                    key={point}
+                    className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-500" />
                     {point}
                   </li>
@@ -81,7 +81,10 @@ export default function Experience() {
               </header>
               <ul className="mt-6 space-y-3">
                 {MENTORING_POINTS.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <li
+                    key={point}
+                    className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-500" />
                     {point}
                   </li>

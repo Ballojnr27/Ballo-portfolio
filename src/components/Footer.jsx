@@ -1,6 +1,8 @@
 import { GithubIcon, LinkedinIcon, XIcon } from './BrandIcons.jsx'
 import { PROFILE, SOCIALS } from '../data/portfolio.js'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
@@ -10,7 +12,7 @@ export default function Footer() {
             {PROFILE.initials}
           </span>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            © 2026 {PROFILE.name}. All rights reserved.
+            © {CURRENT_YEAR} {PROFILE.name}. All rights reserved.
           </p>
         </div>
 

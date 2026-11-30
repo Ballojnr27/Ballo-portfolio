@@ -6,7 +6,7 @@ const HIGHLIGHTS = [
   {
     icon: ServerCog,
     title: 'Backend Engineering',
-    text: "Designing secure, scalable server-side systems at Atom's Hub Technologies — from logistics platforms serving 500+ users to hardended REST APIs.",
+    text: "Designing secure, scalable server-side systems at Atom's Hub Technologies — from logistics platforms serving 500+ users to hardened REST APIs.",
   },
   {
     icon: Code2,
@@ -27,7 +27,7 @@ const HIGHLIGHTS = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20">
+    <section id="about">
       <div className="section">
         <SectionHeading
           eyebrow="01. About"
