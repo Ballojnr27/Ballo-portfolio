@@ -40,7 +40,7 @@ export default function Hero() {
           }
         }
       },
-      isDeleting ? 45 : 90
+      isDeleting ? 45 : 90,
     )
 
     return () => {
